@@ -35,6 +35,9 @@ class HabitForm(forms.ModelForm):
                 'frequency',
                 'start_date',
                 'is_active']
+        widgets={
+            'start_date': forms.DateInput(attrs={'type': 'date'}),
+        }
 
 class HabitLogForm(forms.ModelForm):
     class Meta:
@@ -53,3 +56,7 @@ class PersonalInventoryForm(forms.ModelForm):
                 'purchase_price',
                 'warranty_expiry',
                 'invoice_url']
+        widgets={
+            'purchase_date': forms.DateInput(attrs={'type': 'date'}),
+            'warranty_expiry': forms.DateInput(attrs={'type': 'date'}),
+        }

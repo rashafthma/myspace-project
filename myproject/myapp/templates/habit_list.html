@@ -35,7 +35,11 @@
 
             <form method="POST" action="{% url 'habit_complete' habit.pk %}">
                 {% csrf_token %}
-                <button type="submit">Mark as Complete</button>
+                {% if habit.pk in completed_habit_ids %}
+                    <button type="submit">Completed Today (Undo)</button>
+                {% else %}
+                    <button type="submit">Mark as Complete</button>
+                {% endif %}
             </form>
 
             <a href="{% url 'habit_update' habit.pk %}">

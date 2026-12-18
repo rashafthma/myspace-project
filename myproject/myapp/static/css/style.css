@@ -676,7 +676,6 @@ p {
 @media (max-width: 800px) {
 
     .navbar {
-        position: fixed;
         flex-direction: column;
     }
 
@@ -825,4 +824,12 @@ body:has(.hero) .hero {
 
 .login-page form input {
     margin-bottom: 5px;
+}
+
+.form-error,
+.errorlist {
+    color: #b91c1c;
+    list-style: none;
+    margin-bottom: 12px;
+    font-size: 14px;
 }

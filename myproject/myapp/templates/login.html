@@ -12,9 +12,16 @@
 
     <form action="" method="post">
         {% csrf_token %}
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        {% if error %}
+            <p class="form-error">{{ error }}</p>
+        {% endif %}
 
         <label for="username">Username</label>
-        <input type="text" name="username" id="username" required>
+        <input type="text" name="username" id="username" value="{{ username|default:'' }}" required>
 
         <label for="password">Password</label>
         <input type="password" name="password" id="password" required>

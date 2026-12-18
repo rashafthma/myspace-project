@@ -12,23 +12,65 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
+from urllib.parse import urlparse
 
 import dj_database_url
+
+
+def _get_clean_env(name):
+    """Return a trimmed environment variable without surrounding quotes."""
+    value = os.environ.get(name, '').strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
+        value = value[1:-1].strip()
+    return value
+
+
+def _normalize_cloudinary_url(raw_url):
+    """Validate and normalize CLOUDINARY_URL so malformed values cannot crash startup."""
+    value = raw_url.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
+        value = value[1:-1].strip()
+    if value.startswith('CLOUDINARY_URL='):
+        value = value[len('CLOUDINARY_URL='):].strip()
+    if not value or '<' in value or '>' in value:
+        return ''
+    parsed = urlparse(value)
+    if (
+        parsed.scheme != 'cloudinary'
+        or not parsed.hostname
+        or not parsed.username
+        or not parsed.password
+    ):
+        return ''
+    return value
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-CLOUDINARY_CONFIGURED = bool(
-    os.environ.get('CLOUDINARY_URL')
-    or all(
-        os.environ.get(name)
-        for name in (
-            'CLOUDINARY_CLOUD_NAME',
-            'CLOUDINARY_API_KEY',
-            'CLOUDINARY_API_SECRET',
-        )
+_cloudinary_url = _normalize_cloudinary_url(os.environ.get('CLOUDINARY_URL', ''))
+if _cloudinary_url:
+    os.environ['CLOUDINARY_URL'] = _cloudinary_url
+elif 'CLOUDINARY_URL' in os.environ:
+    # Prevent cloudinary import-time ValueError if an empty or placeholder value is set.
+    os.environ.pop('CLOUDINARY_URL', None)
+
+_cloudinary_parts = tuple(
+    _get_clean_env(name)
+    for name in (
+        'CLOUDINARY_CLOUD_NAME',
+        'CLOUDINARY_API_KEY',
+        'CLOUDINARY_API_SECRET',
     )
 )
+for _env_name, _env_val in zip(
+    ('CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET'),
+    _cloudinary_parts,
+):
+    if _env_val:
+        os.environ[_env_name] = _env_val
+
+CLOUDINARY_CONFIGURED = bool(_cloudinary_url or all(_cloudinary_parts))
 IS_VERCEL = bool(os.environ.get('VERCEL'))
 
 
@@ -36,12 +78,28 @@ IS_VERCEL = bool(os.environ.get('VERCEL'))
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-#kbx@h&btm*!3u0%(7l0qp$q7$!l2xtljkyn#tkj#)or$58=4g'
+SECRET_KEY = (
+    _get_clean_env('SECRET_KEY')
+    or 'django-insecure-#kbx@h&btm*!3u0%(7l0qp$q7$!l2xtljkyn#tkj#)or$58=4g'
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
 ALLOWED_HOSTS = [".vercel.app", "127.0.0.1", "localhost"]
+for _host_env in ('VERCEL_URL', 'VERCEL_BRANCH_URL', 'VERCEL_PROJECT_PRODUCTION_URL'):
+    _host_val = _get_clean_env(_host_env)
+    if _host_val and _host_val not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_host_val)
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app']
+for _host_env in ('VERCEL_URL', 'VERCEL_BRANCH_URL', 'VERCEL_PROJECT_PRODUCTION_URL'):
+    _host_val = _get_clean_env(_host_env)
+    if _host_val:
+        _origin = f'https://{_host_val}'
+        if _origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(_origin)
 
 
 # Application definition
@@ -92,7 +150,7 @@ WSGI_APPLICATION = 'myproject.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASE_URL = os.environ.get('DATABASE_URL')
+DATABASE_URL = _get_clean_env('DATABASE_URL') or _get_clean_env('POSTGRES_URL')
 if DATABASE_URL:
     DATABASES = {
         'default': dj_database_url.parse(
@@ -174,3 +232,27 @@ DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'
 MEDIA_URL='/media/'
 
 MEDIA_ROOT=BASE_DIR/'media'
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'dashboard'
+LOGOUT_REDIRECT_URL = 'login'
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['console'],
+            'level': 'ERROR',
+        },
+        'myapp': {
+            'handlers': ['console'],
+            'level': 'ERROR',
+        },
+    },
+}

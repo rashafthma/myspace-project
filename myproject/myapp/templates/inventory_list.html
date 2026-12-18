@@ -21,7 +21,7 @@
 
             <h2>{{ product.product_name }}</h2>
 
-            <p>Brand: {{ product.brand }}</p>
+            <p>Brand: {{ product.brand|default:"N/A" }}</p>
 
             <p>Category: {{ product.category }}</p>
 
@@ -29,12 +29,12 @@
 
             <p>Purchase Date: {{ product.purchase_date }}</p>
 
-            <p>Purchase Price: {{ product.purchase_price }}</p>
+            <p>Purchase Price: {{ product.purchase_price|default:"N/A" }}</p>
 
-            <p>Warranty Expiry: {{ product.warranty_expiry }}</p>
+            <p>Warranty Expiry: {{ product.warranty_expiry|default:"N/A" }}</p>
 
             {% if product.invoice_url %}
-                <a href="{{ product.invoice_url }}" target="_blank">
+                <a href="{{ product.invoice_url }}" target="_blank" rel="noopener noreferrer">
                     View Invoice
                 </a>
             {% endif %}

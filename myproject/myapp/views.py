@@ -1,17 +1,74 @@
-from django.shortcuts import render,redirect,get_object_or_404
-from django.contrib.auth import login,authenticate, logout as auth_logout
-from django.contrib.auth.decorators import login_required
+import logging
+import os
+
+import cloudinary.exceptions
 from django.conf import settings
+from django.contrib.auth import authenticate, login, logout as auth_logout
+from django.contrib.auth.decorators import login_required
+from django.db import DataError
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-from .models import LinkVault,StuffFinder,Habit,HabitLog,PersonalInventory
-from .forms import UserRegisterForm,LinkVaultForm,StuffFinderForm,HabitForm,HabitLogForm,PersonalInventoryForm
+from django.utils.http import url_has_allowed_host_and_scheme
+
+from .forms import (
+    HabitForm,
+    HabitLogForm,
+    LinkVaultForm,
+    PersonalInventoryForm,
+    StuffFinderForm,
+    UserRegisterForm,
+)
+from .models import Habit, HabitLog, LinkVault, PersonalInventory, StuffFinder
+
+logger = logging.getLogger(__name__)
+
+
+def _truncate_upload_filename(uploaded_file, max_stem_length=45):
+    """Shorten overly long filenames so Cloudinary public_id fits ImageField max_length."""
+    stem, ext = os.path.splitext(uploaded_file.name or 'image')
+    ext = ext[:10]
+    if len(stem) > max_stem_length:
+        uploaded_file.name = f'{stem[:max_stem_length]}{ext}'
+
+
+def _save_stufffinder_form(form, request, commit_user=None):
+    """Validate Cloudinary availability and persist a StuffFinder form safely."""
+    uploaded_image = request.FILES.get('image')
+    if (
+        uploaded_image
+        and settings.IS_VERCEL
+        and not settings.CLOUDINARY_CONFIGURED
+    ):
+        form.add_error(
+            'image',
+            'Image uploads are unavailable because Cloudinary is not configured.',
+        )
+        return False
+
+    if uploaded_image:
+        _truncate_upload_filename(uploaded_image)
+
+    try:
+        item = form.save(commit=False)
+        if commit_user is not None:
+            item.user = commit_user
+        item.save()
+    except (cloudinary.exceptions.Error, DataError, OSError, ValueError):
+        logger.exception('Failed to save StuffFinder item')
+        form.add_error(
+            'image',
+            'Could not upload image. Please check Cloudinary configuration or try another image.',
+        )
+        return False
+    return True
+
 
 # Create your views here.
 def Home(request):
     return render(request, 'home.html')
 
 def Register(request):
-    form = UserRegisterForm(request.POST or None)
+    form = UserRegisterForm(request.POST) if request.method == 'POST' else UserRegisterForm()
     if request.method == 'POST' and form.is_valid():
         user = form.save()
         login(request, user)
@@ -19,20 +76,30 @@ def Register(request):
     return render(request, 'register.html', {'form': form})
 
 def Login(request):
-    if request.method=='POST':
-        username=request.POST.get('username')
-        password=request.POST.get('password')
+    next_url = request.POST.get('next') or request.GET.get('next') or ''
+    context = {'next': next_url}
+    if request.method == 'POST':
+        username = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
+        context['username'] = username
 
-        user=authenticate(
+        user = authenticate(
             request,
             username=username,
-            password=password
+            password=password,
         )
 
         if user is not None:
             login(request, user)
+            if next_url and url_has_allowed_host_and_scheme(
+                next_url,
+                allowed_hosts={request.get_host()},
+                require_https=request.is_secure(),
+            ):
+                return redirect(next_url)
             return redirect('dashboard')
-    return render(request,'login.html')
+        context['error'] = 'Invalid username or password.'
+    return render(request, 'login.html', context)
 
 @login_required
 def Logout(request):
@@ -97,21 +164,8 @@ def StuffFinder_list_view(request):
 def StuffFinder_Create(request):
     if request.method=='POST':
         form=StuffFinderForm(request.POST, request.FILES)
-        if form.is_valid():
-            if (
-                request.FILES.get('image')
-                and settings.IS_VERCEL
-                and not settings.CLOUDINARY_CONFIGURED
-            ):
-                form.add_error(
-                    'image',
-                    'Image uploads are unavailable because Cloudinary is not configured.',
-                )
-            else:
-                item=form.save(commit=False)
-                item.user=request.user
-                item.save()
-                return redirect('stufffinder_list')
+        if form.is_valid() and _save_stufffinder_form(form, request, commit_user=request.user):
+            return redirect('stufffinder_list')
     else:
         form=StuffFinderForm()
     return render(request,'stufffinder_form.html',{'form':form})
@@ -121,19 +175,8 @@ def StuffFinder_Update(request,pk):
     item=get_object_or_404(StuffFinder,pk=pk,user=request.user)
     if request.method=='POST':
         form=StuffFinderForm(request.POST,request.FILES,instance=item)
-        if form.is_valid():
-            if (
-                request.FILES.get('image')
-                and settings.IS_VERCEL
-                and not settings.CLOUDINARY_CONFIGURED
-            ):
-                form.add_error(
-                    'image',
-                    'Image uploads are unavailable because Cloudinary is not configured.',
-                )
-            else:
-                form.save()
-                return redirect('stufffinder_list')
+        if form.is_valid() and _save_stufffinder_form(form, request):
+            return redirect('stufffinder_list')
     else:
         form=StuffFinderForm(instance=item)
     return render(request,'stufffinder_form.html',{'form':form})
@@ -153,7 +196,19 @@ def StuffFinder_Delete(request,pk):
 @login_required
 def Habit_list_view(request):
     habits=Habit.objects.filter(user=request.user)
-    return render(request,'habit_list.html',{'habits':habits})
+    today=timezone.localdate()
+    completed_habit_ids=set(
+        HabitLog.objects.filter(
+            habit__user=request.user,
+            date=today,
+            is_completed=True,
+        ).values_list('habit_id', flat=True)
+    )
+    return render(
+        request,
+        'habit_list.html',
+        {'habits': habits, 'completed_habit_ids': completed_habit_ids},
+    )
 
 @login_required
 def Habit_Create(request):
@@ -193,8 +248,11 @@ def Habit_complete_view(request, pk):
     habit=get_object_or_404(Habit, pk=pk, user=request.user)
     if request.method=='POST':
         today=timezone.localdate()
-        log, created=HabitLog.objects.get_or_create(habit=habit,date=today)
-        log.is_completed=not log.is_completed
+        log=HabitLog.objects.filter(habit=habit, date=today).first()
+        if log is None:
+            log=HabitLog(habit=habit, is_completed=True)
+        else:
+            log.is_completed=not log.is_completed
         log.save()
     return redirect('habit_list')
 
@@ -226,7 +284,7 @@ def Inventory_Update(request, pk):
     if request.method=='POST':
         form=PersonalInventoryForm(request.POST,instance=product)
         if form.is_valid():
-            product.save()
+            form.save()
             return redirect('inventory_list')
     else:
         form=PersonalInventoryForm(instance=product)
