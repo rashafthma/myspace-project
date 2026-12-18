@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}LinkVault Form | MySpace{% endblock %}
+
+{% block content %}
+
+<h1>Add or Edit Link</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Link</button>
+</form>
+
+<a href="{% url 'linkvault_list' %}">Back to LinkVault</a>
+
+{% endblock %}

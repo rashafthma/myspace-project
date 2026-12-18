@@ -1,0 +1,22 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Add or Edit Product | MySpace{% endblock %}
+
+{% block content %}
+
+<h1>Add or Edit Product</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Product</button>
+</form>
+
+<a href="{% url 'inventory_list' %}">
+    Back to Personal Inventory
+</a>
+
+{% endblock %}

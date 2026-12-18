@@ -1,0 +1,22 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Add or Edit Habit | MySpace{% endblock %}
+
+{% block content %}
+
+<h1>Add or Edit Habit</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Habit</button>
+</form>
+
+<a href="{% url 'habit_list' %}">
+    Back to Habit Tracker
+</a>
+
+{% endblock %}

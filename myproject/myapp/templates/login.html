@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Login | MySpace{% endblock title %}
+
+{% block content %}
+
+<div class="login-page">
+
+    <h1>Welcome Back</h1>
+
+    <p>Log in to access your personal organizer.</p>
+
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="{% url 'register' %}">Register here</a>
+    </p>
+
+</div>
+
+{% endblock content %}

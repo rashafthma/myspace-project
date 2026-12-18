@@ -1,0 +1,9 @@
+.env
+.env.local
+venv/
+.venv/
+__pycache__/
+*.pyc
+staticfiles/
+# Add db.sqlite3 below unless your simple project needs to push sample data
+db.sqlite3

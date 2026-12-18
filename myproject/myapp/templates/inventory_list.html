@@ -1,0 +1,60 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Personal Inventory | MySpace{% endblock %}
+
+{% block content %}
+
+<h1>Personal Inventory</h1>
+
+<p>Keep track of your owned products and their details.</p>
+
+<a href="{% url 'inventory_create' %}">Add New Product</a>
+
+<hr>
+
+<section class="dashboard">
+
+    {% for product in products %}
+
+        <div class="dashboard-card">
+
+            <h2>{{ product.product_name }}</h2>
+
+            <p>Brand: {{ product.brand }}</p>
+
+            <p>Category: {{ product.category }}</p>
+
+            <p>{{ product.description }}</p>
+
+            <p>Purchase Date: {{ product.purchase_date }}</p>
+
+            <p>Purchase Price: {{ product.purchase_price }}</p>
+
+            <p>Warranty Expiry: {{ product.warranty_expiry }}</p>
+
+            {% if product.invoice_url %}
+                <a href="{{ product.invoice_url }}" target="_blank">
+                    View Invoice
+                </a>
+            {% endif %}
+
+            <a href="{% url 'inventory_update' product.pk %}">
+                Edit
+            </a>
+
+            <a href="{% url 'inventory_delete' product.pk %}">
+                Delete
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No products added yet.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

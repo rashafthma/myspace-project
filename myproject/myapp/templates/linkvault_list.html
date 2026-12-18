@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+
+{% block title %}LinkVault | MySpace{% endblock %}
+
+{% block content %}
+
+<h1>LinkVault</h1>
+
+<p>Save and organize your useful links.</p>
+
+<a href="{% url 'linkvault_create' %}">Add New Link</a>
+
+<hr>
+
+<div class="link-grid">
+
+    {% for link in links %}
+
+        <div class="link-card">
+
+            <h2>{{ link.title }}</h2>
+
+            <p>Type: {{ link.resource_type }}</p>
+            <p>Category: {{ link.category }}</p>
+            <p>{{ link.description }}</p>
+
+            {% comment %} {% if link.is_favorite %}
+                <p>⭐ Favorite</p>
+            {% endif %} {% endcomment %}
+
+            <a href="{{ link.url }}" target="_blank">
+                Open Link
+            </a>
+
+            <a href="{% url 'linkvault_update' link.pk %}">
+                Edit
+            </a>
+
+            <a href="{% url 'linkvault_delete' link.pk %}">
+                Delete
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>You haven't saved any links yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

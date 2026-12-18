@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | MySpace{% endblock title %}
+{% block content %}
+<h1>Welcome to MySpace</h1>
+<p>Your personal life organizer</p>
+<section class="dashboard">
+    <div class="dashboard-card">
+        <h2>LinkVault</h2>
+        {% comment %} <p>Saved links: {{link_count}}</p> {% endcomment %}
+        <a href="{% url 'linkvault_list' %}">View Links</a>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>StuffFinder</h2>
+        {% comment %} <p>Items Stored: {{stuff_count}}</p> {% endcomment %}
+        <a href="{% url 'stufffinder_list' %}">Find Your Stuff</a>
+    </div>
+    
+    <div class="dashboard-card">
+        <h2>HabitTracker</h2>
+        {% comment %} <p>Active Habits: {{habit_count}}</p> {% endcomment %}
+        <a href="{% url 'habit_list' %}">Track Habits</a>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>PersonalInventory</h2>
+        {% comment %} <p>Products Recorded: {{inventory_count}}</p> {% endcomment %}
+        <a href="{% url 'inventory_list' %}">View Inventory</a>
+    </div>
+</section>
+{% endblock content %}

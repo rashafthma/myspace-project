@@ -1,0 +1,828 @@
+/* ==========================================
+   MySpace - Professional Blue Theme
+========================================== */
+
+
+/* ---------- General ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Core palette – Professional Blue */
+    --olive: #1e40af;
+    --olive-dark: #1e3a8a;
+    --olive-light: #3b82f6;
+    --sage: #2563eb;
+    --sage-light: #60a5fa;
+
+    --terracotta: #0ea5e9;
+    --terracotta-dark: #0284c7;
+    --terracotta-light: #38bdf8;
+
+    /* Backgrounds & surfaces */
+    --cream: #f1f5f9;
+    --warm-white: #ffffff;
+    --beige: #e2e8f0;
+    --white: #f8fafc;
+
+    /* Text */
+    --text: #0f172a;
+    --text-secondary: #334155;
+    --border: #cbd5e1;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* ---------- Typography ---------- */
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--olive-dark);
+}
+
+p {
+    line-height: 1.8;
+    color: var(--text);
+}
+
+
+/* ---------- Navbar ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: transparent;
+    border-bottom: none;
+    transition: background-color 0.25s ease, backdrop-filter 0.25s ease, border-color 0.25s ease;
+}
+
+.site-header.scrolled-bottom {
+    background-color: rgba(241, 245, 249, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1200px;
+    width: 90%;
+    margin: auto;
+    padding: 22px 0;
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+
+.logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--olive-dark);
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--olive);
+}
+
+.register-link {
+    background-color: var(--sage);
+    color: var(--white) !important;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.register-link:hover {
+    background-color: var(--olive);
+}
+
+.logout-link {
+    color: var(--terracotta) !important;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--olive-dark);
+    letter-spacing: -0.5px;
+}
+
+.logo-img {
+    height: 36px;
+    width: auto;
+    display: block;
+}
+
+
+/* ---------- Main Content ---------- */
+
+.main-content {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 0;
+    flex: 1;
+}
+
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--warm-white);
+    border-top: 1px solid var(--olive-dark);
+    background-color: var(--olive);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+
+/* ---------- Homepage Hero ---------- */
+
+.hero {
+    text-align: center;
+    padding: 85px 30px;
+    margin-bottom: 55px;
+
+    background-color: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    color: var(--olive);
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.hero a {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 5px;
+    border-radius: 8px;
+    background-color: var(--olive);
+    color: var(--white);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.hero a:hover {
+    background-color: var(--olive-dark);
+    transform: translateY(-2px);
+}
+
+
+/* ---------- Features Section ---------- */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.features h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 25px;
+    color: var(--olive);
+}
+
+.feature-card {
+    background-color: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    transition: 0.3s;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.feature-card:hover {
+    border-color: var(--sage-light);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
+}
+
+.feature-card h3 {
+    color: var(--terracotta);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--text);
+}
+
+
+/* ==========================================
+   Shared Page Styling
+========================================== */
+
+.main-content h1 {
+    font-size: 38px;
+    color: var(--olive);
+    margin-bottom: 12px;
+}
+
+.main-content > p {
+    color: var(--text);
+    margin-bottom: 25px;
+}
+
+.main-content hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 30px 0;
+}
+
+.main-content > a {
+    display: inline-block;
+    background-color: var(--olive);
+    color: var(--white);
+    padding: 11px 20px;
+    border-radius: 8px;
+    margin: 8px 5px 15px 0;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.main-content > a:hover {
+    background-color: var(--olive-dark);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   Dashboard
+========================================== */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.dashboard-card {
+    background-color: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    transition: 0.3s;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.dashboard-card:hover {
+    border-color: var(--sage-light);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
+}
+
+.dashboard-card h2 {
+    color: var(--olive);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    background-color: var(--sage);
+    color: var(--white);
+    padding: 9px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 5px 5px 0 0;
+    transition: 0.3s;
+}
+
+.dashboard-card a:hover {
+    background-color: var(--olive);
+    color: var(--white);
+}
+
+
+/* ==========================================
+   LinkVault Cards
+========================================== */
+
+.link-card {
+    background-color: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 20px 0;
+    transition: 0.3s;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.link-card:hover {
+    border-color: var(--sage-light);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
+}
+
+.link-card h2 {
+    color: var(--olive);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.link-card p {
+    color: var(--text);
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.link-card a {
+    display: inline-block;
+    background-color: var(--sage);
+    color: var(--white);
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    margin: 8px 6px 0 0;
+    transition: 0.3s;
+}
+
+.link-card a:hover {
+    background-color: var(--olive);
+    color: var(--white);
+}
+
+.link-card p:has(+ a) {
+    margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   StuffFinder Cards
+========================================== */
+
+.stuff-card {
+    background-color: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 20px 0;
+    transition: 0.3s;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.stuff-card:hover {
+    border-color: var(--sage-light);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
+}
+
+.stuff-card h2 {
+    color: var(--olive);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.stuff-card p {
+    color: var(--text);
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.stuff-card img {
+    display: block;
+    width: 200px;
+    max-height: 220px;
+    object-fit: cover;
+    margin: 18px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.stuff-card a {
+    display: inline-block;
+    background-color: var(--sage);
+    color: var(--white);
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    margin: 8px 6px 0 0;
+    transition: 0.3s;
+}
+
+.stuff-card a:hover {
+    background-color: var(--olive);
+    color: var(--white);
+}
+
+
+/* ==========================================
+   Habit Tracker Cards
+========================================== */
+
+.habit-card {
+    background-color: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 20px 0;
+    transition: 0.3s;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.habit-card:hover {
+    border-color: var(--sage-light);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
+}
+
+.habit-card h2 {
+    color: var(--olive);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.habit-card p {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.habit-card a {
+    display: inline-block;
+    background-color: var(--sage);
+    color: var(--white);
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    margin: 8px 6px 0 0;
+    transition: 0.3s;
+}
+
+.habit-card a:hover {
+    background-color: var(--olive);
+}
+
+
+/* ==========================================
+   Forms
+========================================== */
+
+.main-content form {
+    max-width: 700px;
+    /* background-color: var(--warm-white); */
+    /* border: 1px solid var(--border); */
+    border-radius: 12px;
+    padding: 32px;
+    margin: 25px auto;
+}
+
+.main-content form p {
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
+.main-content form label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--olive);
+    font-weight: 500;
+}
+
+.main-content form input,
+.main-content form select,
+.main-content form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 5px;
+    background-color: var(--cream);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.main-content form input:focus,
+.main-content form select:focus,
+.main-content form textarea:focus {
+    outline: none;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.main-content form input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.main-content form button {
+    display: inline-block;
+    background-color: var(--olive);
+    color: var(--white);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-content form button:hover {
+    background-color: var(--olive-dark);
+    transform: translateY(-2px);
+}
+
+
+/* ---------- Back Links ---------- */
+
+.main-content form + a {
+    display: inline-block;
+    /* color: var(--terracotta-dark); */
+    margin: 5px 0 20px;
+    transition: 0.3s;
+}
+
+.main-content form + a:hover {
+    color: var(--olive);
+}
+
+
+/* ==========================================
+   LinkVault and StuffFinder Grid
+========================================== */
+
+.link-grid,
+.stuff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+    margin-bottom: 40px;
+}
+
+.link-grid .link-card,
+.stuff-grid .stuff-card {
+    background-color: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 0;
+    height: 100%;
+    transition: 0.3s;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.link-grid .link-card:hover,
+.stuff-grid .stuff-card:hover {
+    border-color: var(--sage-light);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
+}
+
+.link-grid > p,
+.stuff-grid > p {
+    grid-column: 1 / -1;
+    color: var(--text);
+}
+
+
+/* ==========================================
+   Delete Confirmation
+========================================== */
+
+.main-content form button[type="submit"] {
+    background-color: var(--olive);
+}
+
+.main-content form button[type="submit"]:hover {
+    background-color: var(--olive-dark);
+}
+
+
+/* ==========================================
+   Responsive Layout
+========================================== */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        position: fixed;
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .main-content {
+        width: 94%;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .hero {
+        padding: 50px 20px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .features,
+    .dashboard,
+    .link-grid,
+    .stuff-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features h2 {
+        font-size: 28px;
+    }
+
+    .dashboard-card,
+    .link-grid .link-card,
+    .stuff-grid .stuff-card,
+    .habit-card {
+        padding: 22px;
+    }
+
+    .main-content h1 {
+        font-size: 30px;
+    }
+
+    .main-content form {
+        padding: 22px;
+    }
+
+}
+
+
+/* ==========================================
+   Homepage Hero Background
+========================================== */
+
+/* Remove the background from the whole page */
+body:has(.hero) {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--cream);
+    background-image: none;
+}
+
+/* Image appears only behind navbar and hero */
+body:has(.hero)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 520px;
+
+    background-image:
+        linear-gradient(rgba(241, 245, 249, 0.35), rgba(241, 245, 249, 0.35)),
+        url("../images/hero.png");    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Transparent navbar */
+body:has(.hero) .site-header {
+    background-color: transparent;
+    border-bottom: none;
+}
+
+/* Transparent hero section */
+body:has(.hero) .hero {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+
+
+.logout-button {
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.register-page {
+    text-align: center;
+}
+
+.register-page form {
+    margin: 25px auto;
+    text-align: left;
+}
+
+.register-page form button {
+    display: block;
+    margin: 20px auto 0;
+}
+
+
+
+/* ---------- Login Page Alignment ---------- */
+
+.login-page {
+    text-align: center;
+}
+
+.login-page form {
+    margin: 25px auto;
+    text-align: left;
+}
+
+.login-page form button {
+    display: block;
+    margin: 15px auto 0;
+}
+
+.login-page form input {
+    margin-bottom: 5px;
+}

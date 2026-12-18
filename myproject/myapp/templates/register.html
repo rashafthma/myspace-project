@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Register | MySpace{% endblock title %}
+
+{% block content %}
+
+<div class="register-page">
+
+    <h1>Create Your Account</h1>
+
+    <p>Join MySpace and organize your personal life.</p>
+
+    <form action="" method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Login here</a>
+    </p>
+
+</div>
+
+{% endblock content %}

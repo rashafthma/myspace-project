@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Habit Tracker | MySpace{% endblock %}
+
+{% block content %}
+
+<h1>Habit Tracker</h1>
+
+<p>Build consistency, one day at a time.</p>
+
+<a href="{% url 'habit_create' %}">Add New Habit</a>
+
+<hr>
+
+<section class="dashboard">
+
+    {% for habit in habits %}
+
+        <div class="dashboard-card">
+
+            <h2>{{ habit.habit_name }}</h2>
+
+            <p>{{ habit.description }}</p>
+
+            <p>Frequency: {{ habit.frequency }}</p>
+
+            <p>Started: {{ habit.start_date }}</p>
+
+            {% if habit.is_active %}
+                <p>Status: Active</p>
+            {% else %}
+                <p>Status: Inactive</p>
+            {% endif %}
+
+            <form method="POST" action="{% url 'habit_complete' habit.pk %}">
+                {% csrf_token %}
+                <button type="submit">Mark as Complete</button>
+            </form>
+
+            <a href="{% url 'habit_update' habit.pk %}">
+                Edit
+            </a>
+
+            <a href="{% url 'habit_delete' habit.pk %}">
+                Delete
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No habits added yet.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

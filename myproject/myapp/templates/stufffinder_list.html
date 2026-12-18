@@ -1,0 +1,51 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Stuff Finder | MySpace{% endblock %}
+
+{% block content %}
+
+<h1>Stuff Finder</h1>
+
+<p>Keep track of your belongings and where you store them.</p>
+
+<a href="{% url 'stufffinder_create' %}">Add New Item</a>
+
+<hr>
+
+<div class="stuff-grid">
+
+    {% for item in items %}
+
+        <div class="stuff-card">
+
+            <h2>{{ item.item_name }}</h2>
+
+            <p>Category: {{ item.category }}</p>
+            <p>Location: {{ item.location }}</p>
+            <p>{{ item.description }}</p>
+
+            {% if item.image %}
+                <img src="{{ item.image.url }}"
+                     alt="{{ item.item_name }}">
+            {% endif %}
+
+            <a href="{% url 'stufffinder_update' item.pk %}">
+                Edit
+            </a>
+
+            <a href="{% url 'stufffinder_delete' item.pk %}">
+                Delete
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No items added yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

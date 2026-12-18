@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}MySpace{% endblock title %}</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'images/logo.png' %}" alt="MySpace Logo" class="logo-img">
+                MySpace
+            </a>
+
+            <div class="nav-links">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}">Dashboard</a>
+                    <a href="{% url 'linkvault_list' %}">LinkVault</a>
+                    <a href="{% url 'stufffinder_list' %}">StuffFinder</a>
+                    <a href="{% url 'habit_list' %}">HabitTracker</a>
+                    <a href="{% url 'inventory_list' %}">PersonalInventory</a>
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="register-link logout-button">
+                            LOGOUT
+                        </button>
+                    </form>                                  
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}" class="register-link">Register</a>
+                {% endif %}
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; MySpace - Personal Life Organizer</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}MySpace | Personal Life Organizer{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Your Life, Organized in One Space</h1>
+
+    <p>
+        MySpace helps you organize your personal life,
+        keep track of your belongings, build habits,
+        and manage the things you own.
+    </p>
+
+    <a href="{% url 'register' %}">Get Started</a>
+
+    <a href="{% url 'login' %}">Login</a>
+
+</section>
+
+<section class="features">
+
+    <h2>What You Can Do with MySpace</h2>
+
+    <div class="feature-card">
+        <h3>LinkVault</h3>
+        <p>Save and organize useful links, tutorials, and resources.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Stuff Finder</h3>
+        <p>Record your belongings and remember where you keep them.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Habit Tracker</h3>
+        <p>Track your daily habits and build consistency.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Personal Inventory</h3>
+        <p>Keep records of your products, purchases, and warranties.</p>
+    </div>
+
+</section>
+
+{% endblock %}
