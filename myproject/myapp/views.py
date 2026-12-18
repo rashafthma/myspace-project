@@ -114,7 +114,7 @@ def StuffFinder_Update(request,pk):
             form.save()
             return redirect('stufffinder_list')
     else:
-        form=StuffFinderForm()
+        form=StuffFinderForm(instance=item)
     return render(request,'stufffinder_form.html',{'form':form})
 
 @login_required

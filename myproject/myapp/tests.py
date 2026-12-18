@@ -1,5 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
+from django.contrib.auth.models import User
+
+from .models import StuffFinder
 
 
 class RegisterViewTests(TestCase):
@@ -23,3 +26,31 @@ class RegisterViewTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertIn('password2', response.context['form'].errors)
+
+
+class StuffFinderUpdateViewTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username='stufffinder-user',
+            password='TestPass123!',
+        )
+        self.item = StuffFinder.objects.create(
+            user=self.user,
+            item_name='Blue umbrella',
+            category='Accessories',
+            location='Entry closet',
+            description='Top shelf',
+        )
+        self.client.force_login(self.user)
+
+    def test_get_prefills_fields_with_existing_item(self):
+        response = self.client.get(
+            reverse('stufffinder_update', args=[self.item.pk])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        form = response.context['form']
+        self.assertEqual(form['item_name'].value(), 'Blue umbrella')
+        self.assertEqual(form['category'].value(), 'Accessories')
+        self.assertEqual(form['location'].value(), 'Entry closet')
+        self.assertEqual(form['description'].value(), 'Top shelf')
