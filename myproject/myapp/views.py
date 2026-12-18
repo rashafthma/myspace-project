@@ -1,6 +1,7 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.contrib.auth import login,authenticate, logout as auth_logout
 from django.contrib.auth.decorators import login_required
+from django.conf import settings
 from django.utils import timezone
 from .models import LinkVault,StuffFinder,Habit,HabitLog,PersonalInventory
 from .forms import UserRegisterForm,LinkVaultForm,StuffFinderForm,HabitForm,HabitLogForm,PersonalInventoryForm
@@ -97,10 +98,20 @@ def StuffFinder_Create(request):
     if request.method=='POST':
         form=StuffFinderForm(request.POST, request.FILES)
         if form.is_valid():
-            item=form.save(commit=False)
-            item.user=request.user
-            item.save()
-            return redirect('stufffinder_list')
+            if (
+                request.FILES.get('image')
+                and settings.IS_VERCEL
+                and not settings.CLOUDINARY_CONFIGURED
+            ):
+                form.add_error(
+                    'image',
+                    'Image uploads are unavailable because Cloudinary is not configured.',
+                )
+            else:
+                item=form.save(commit=False)
+                item.user=request.user
+                item.save()
+                return redirect('stufffinder_list')
     else:
         form=StuffFinderForm()
     return render(request,'stufffinder_form.html',{'form':form})
@@ -111,8 +122,18 @@ def StuffFinder_Update(request,pk):
     if request.method=='POST':
         form=StuffFinderForm(request.POST,request.FILES,instance=item)
         if form.is_valid():
-            form.save()
-            return redirect('stufffinder_list')
+            if (
+                request.FILES.get('image')
+                and settings.IS_VERCEL
+                and not settings.CLOUDINARY_CONFIGURED
+            ):
+                form.add_error(
+                    'image',
+                    'Image uploads are unavailable because Cloudinary is not configured.',
+                )
+            else:
+                form.save()
+                return redirect('stufffinder_list')
     else:
         form=StuffFinderForm(instance=item)
     return render(request,'stufffinder_form.html',{'form':form})

@@ -1,4 +1,9 @@
+from io import BytesIO
+
+from PIL import Image
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
+from django.test import override_settings
 from django.urls import reverse
 from django.contrib.auth.models import User
 
@@ -54,3 +59,36 @@ class StuffFinderUpdateViewTests(TestCase):
         self.assertEqual(form['category'].value(), 'Accessories')
         self.assertEqual(form['location'].value(), 'Entry closet')
         self.assertEqual(form['description'].value(), 'Top shelf')
+
+
+class StuffFinderCreateViewTests(TestCase):
+    def setUp(self):
+        user = User.objects.create_user(
+            username='stufffinder-create-user',
+            password='TestPass123!',
+        )
+        self.client.force_login(user)
+
+    @override_settings(IS_VERCEL=True, CLOUDINARY_CONFIGURED=False)
+    def test_image_upload_without_cloudinary_shows_form_error(self):
+        image_bytes = BytesIO()
+        Image.new('RGB', (1, 1)).save(image_bytes, format='PNG')
+
+        response = self.client.post(
+            reverse('stufffinder_create'),
+            {
+                'item_name': 'Blue umbrella',
+                'category': 'Accessories',
+                'location': 'Entry closet',
+                'description': 'Top shelf',
+                'image': SimpleUploadedFile(
+                    'umbrella.png',
+                    image_bytes.getvalue(),
+                    content_type='image/png',
+                ),
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('image', response.context['form'].errors)
+        self.assertEqual(StuffFinder.objects.count(), 0)
