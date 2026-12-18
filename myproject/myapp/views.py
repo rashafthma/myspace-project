@@ -10,15 +10,12 @@ def Home(request):
     return render(request, 'home.html')
 
 def Register(request):
-    if request.method=='POST':
-        form=UserRegisterForm(request.POST)
-        if form.is_valid():
-            user=form.save()
-            login(request,user)
-            return redirect('dashboard')
-        else:
-            form=UserRegisterForm()
-    return render(request,'register.html',{'form':form})
+    form = UserRegisterForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        user = form.save()
+        login(request, user)
+        return redirect('dashboard')
+    return render(request, 'register.html', {'form': form})
 
 def Login(request):
     if request.method=='POST':
