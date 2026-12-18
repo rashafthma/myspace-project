@@ -17,4 +17,4 @@ dependencies = [
 entrypoint = "myproject.myproject.wsgi:application"
 
 [tool.vercel.scripts]
-build = "python myproject/manage.py collectstatic --noinput"
+build = "python build.py"
